@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wing Pilot MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="Wing Pilot">
+        <canvas id="game" width="1280" height="720"></canvas>
+
+        <aside class="hud" aria-label="飞行状态">
+          <div class="brand">Wing Pilot</div>
+          <div class="readout">
+            <span>姿态</span>
+            <strong id="poseStatus">待机</strong>
+          </div>
+          <div class="meters">
+            <label>
+              横滚
+              <meter id="bankMeter" min="-1" max="1" value="0"></meter>
+            </label>
+            <label>
+              升降
+              <meter id="liftMeter" min="-1" max="1" value="0"></meter>
+            </label>
+          </div>
+        </aside>
+
+        <div class="camera-panel">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="overlay" width="320" height="240"></canvas>
+        </div>
+
+        <div class="toolbar" aria-label="控制">
+          <button id="startBtn" type="button">启动摄像头</button>
+          <button id="calibrateBtn" type="button" disabled>校准</button>
+          <button id="pauseBtn" type="button" disabled>暂停</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

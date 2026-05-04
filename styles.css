@@ -1,0 +1,203 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1017;
+  --panel: rgba(14, 18, 27, 0.78);
+  --line: rgba(255, 255, 255, 0.16);
+  --text: #f4f7fb;
+  --muted: #aeb8c8;
+  --accent: #52c7e8;
+  --warn: #f5bd45;
+  --ok: #7ee08d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-height: 42px;
+  padding: 0 16px;
+}
+
+button:hover:not(:disabled) {
+  border-color: rgba(82, 199, 232, 0.65);
+  background: rgba(82, 199, 232, 0.16);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.app-shell {
+  height: 100%;
+  padding: 18px;
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #101722;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud,
+.camera-panel,
+.toolbar {
+  position: absolute;
+  z-index: 2;
+}
+
+.hud {
+  top: 16px;
+  left: 16px;
+  display: grid;
+  gap: 14px;
+  width: min(310px, calc(100vw - 42px));
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  gap: 12px;
+}
+
+.readout strong {
+  color: var(--ok);
+}
+
+.meters {
+  display: grid;
+  gap: 10px;
+}
+
+.meters label {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+meter {
+  width: 100%;
+  height: 12px;
+}
+
+.camera-panel {
+  right: 16px;
+  bottom: 16px;
+  width: min(320px, calc(100vw - 42px));
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #05070b;
+}
+
+#webcam,
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.toolbar {
+  left: 50%;
+  bottom: 16px;
+  display: flex;
+  gap: 10px;
+  max-width: calc(100vw - 42px);
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  transform: translateX(-50%);
+  backdrop-filter: blur(16px);
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 0;
+  }
+
+  .stage {
+    min-height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .hud {
+    top: 10px;
+    left: 10px;
+    width: calc(100vw - 20px);
+  }
+
+  .camera-panel {
+    right: 10px;
+    bottom: 78px;
+    width: 150px;
+  }
+
+  .toolbar {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    justify-content: stretch;
+    transform: none;
+  }
+
+  .toolbar button {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+}
